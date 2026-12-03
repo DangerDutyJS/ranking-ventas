@@ -12,6 +12,8 @@ import DinamicasTab from '@/components/DinamicasTab';
 import EditorVentasMes from '@/components/EditorVentasMes';
 import HistorialTab from '@/components/HistorialTab';
 import ReconocimientosTab from '@/components/ReconocimientosTab';
+import NavidadFondo from '@/components/NavidadFondo';
+import { TEMPORADA_NAVIDAD } from '@/lib/temporada';
 
 type Tab = 'asesores' | 'meta' | 'diarias' | 'dinamicas' | 'reconocimientos' | 'ventas' | 'historial';
 
@@ -53,7 +55,8 @@ export default function LiderPage() {
 
   return (
     <StoreProvider storeId={user.uid}>
-    <main className="theme-light min-h-screen bg-dot-grid">
+    <main className={`theme-light${TEMPORADA_NAVIDAD ? ' theme-navidad' : ''} min-h-screen bg-dot-grid relative isolate`}>
+      {TEMPORADA_NAVIDAD && <NavidadFondo />}
       <header className="bg-surface border-b border-gray-200 px-6 py-4 flex items-center justify-between relative">
         <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#003B6D] via-[#003B6D] to-[#C79F4B]" />
         <div className="flex items-center gap-3">

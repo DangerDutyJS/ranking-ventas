@@ -88,7 +88,7 @@ export default function PlacaReconocimiento({ datos, asesor, onClose }: Props) {
   // el contenedor de los position:fixed hijos y encerraba la placa. .theme-light conserva la paleta.
   if (typeof document === 'undefined') return null;
   return createPortal(
-    <div className="theme-light">
+    <div className="theme-light theme-navidad">
     <div
       className="fixed inset-0 z-[70] flex items-center justify-center p-5 bg-[#00203D]/55 animate-fade-in"
       onClick={onClose}

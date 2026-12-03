@@ -16,6 +16,9 @@ import HistorialAcumuladoModal from '@/components/HistorialAcumuladoModal';
 import TutorialModal from '@/components/TutorialModal';
 import DinamicaProgressModal from '@/components/DinamicaProgressModal';
 import CelebracionVenta from '@/components/CelebracionVenta';
+import NavidadFondo from '@/components/NavidadFondo';
+import { Estrella, BolaNavidad, RegaloNavidad, Guirnalda, mensajeNavidad, MuniecoAsomado } from '@/components/NavidadAdornos';
+import { TEMPORADA_NAVIDAD, mensajeFechaEspecial } from '@/lib/temporada';
 import { totalReal, barColor, calcularComisionPorPuntaje, sinIva, SIGUIENTE_NIVEL, type ComisionResult, type ConfigRanking } from '@/lib/reglas';
 import { calcularScores, ordenarPorScore, posicionesPorScore, useConfigRanking } from '@/lib/ranking';
 import PuntajeRanking from '@/components/PuntajeRanking';
@@ -128,7 +131,7 @@ const MEDALS = ['🥇', '🥈', '🥉'];
 const FRASES = [
   'Cada venta te acerca al siguiente nivel',
   'El cliente de hoy es el récord de mañana',
-  'Constancia diaria, resultados de mes',
+  'Que cada venta brille como una luz de Navidad ✨',
   'Una venta más marca la diferencia',
   'El ranking se gana venta a venta',
   'Hoy es un buen día para superar tu marca',
@@ -640,7 +643,7 @@ export default function Home() {
   const totalEquipo = asesores.reduce((acc, a) => acc + (ventasMap[a.id]?.totalVentas ?? 0) + (ventasMap[a.id]?.acumuladoMes?.monto ?? 0), 0);
   const pctEquipo = meta && meta.montoTotal > 0 ? (totalEquipo / meta.montoTotal) * 100 : 0;
   const faltaEquipo = meta ? Math.max(0, meta.montoTotal - totalEquipo) : 0;
-  const fraseDelDia = FRASES[(todayDate.getDate() - 1) % FRASES.length];
+  const fraseDelDia = mensajeFechaEspecial(todayDate) ?? FRASES[(todayDate.getDate() - 1) % FRASES.length];
 
   // ── Capa de motivación (solo lectura: no altera orden ni beneficios) ──
   const insigniasMap = calcularInsignias(docsVentas.filter((d) => d.mes === mes), hoy);
@@ -701,7 +704,8 @@ export default function Home() {
 
   return (
     <StoreProvider storeId={user.uid}>
-    <main className="theme-light min-h-screen bg-dot-grid relative isolate">
+    <main className={`theme-light${TEMPORADA_NAVIDAD ? ' theme-navidad' : ''} min-h-screen bg-dot-grid relative isolate`}>
+      {TEMPORADA_NAVIDAD && <NavidadFondo />}
       <header className="sticky top-0 z-30 bg-surface/95 backdrop-blur-sm border-b border-gray-200 px-6 py-4 flex items-center justify-between relative">
         <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#003B6D] via-[#003B6D] to-[#C79F4B]" />
         <div className="flex items-center gap-3">
@@ -711,7 +715,7 @@ export default function Home() {
                 d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
             </svg>
           </div>
-          <span className="font-semibold text-heading text-sm tracking-tight">Ranking Ventas <span aria-hidden="true">🏆</span></span>
+          <span className="font-semibold text-heading text-sm tracking-tight">Ranking Ventas <span aria-hidden="true">🏆</span>{TEMPORADA_NAVIDAD && <Estrella className="inline-block w-3.5 h-3.5 ml-1 align-[-2px]" />}</span>
         </div>
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-2">
@@ -735,24 +739,26 @@ export default function Home() {
       </header>
 
       <div className="max-w-4xl mx-auto px-6 py-10">
+        {TEMPORADA_NAVIDAD && <Guirnalda />}
         <section aria-label="Motivación del equipo" className="relative mb-8 rounded-2xl border border-gray-200 bg-surface px-6 py-6 sm:px-7 overflow-hidden shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
           <div className="absolute -right-16 -top-16 w-56 h-56 rounded-full bg-gold/15 blur-2xl pointer-events-none" aria-hidden="true" />
           <svg className="absolute right-5 top-5 w-24 sm:w-32 h-auto pointer-events-none" viewBox="0 0 120 64" aria-hidden="true">
-            <g fill="#003B6D" opacity="0.08">
-              <rect x="4" y="44" width="16" height="20" rx="3" />
-              <rect x="28" y="34" width="16" height="30" rx="3" />
-              <rect x="52" y="24" width="16" height="40" rx="3" />
-              <rect x="76" y="12" width="16" height="52" rx="3" />
+            <g fill="#003B6D" opacity="0.10">
+              <rect x="8" y="44" width="12" height="20" rx="3" />
+              <rect x="32" y="34" width="12" height="30" rx="3" />
+              <rect x="56" y="24" width="12" height="40" rx="3" />
+              <rect x="80" y="14" width="12" height="50" rx="3" />
             </g>
-            <g fill="none" stroke="#C79F4B" strokeOpacity="0.8" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M8 40 36 28l24-8 30-14" />
-              <path d="M82 4h10v10" />
+            <g fill="none" stroke="#C79F4B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M6 52 C 30 46, 42 34, 62 28 S 92 14, 106 8" />
+              <polygon points="117,4 111.5,11.7 107.7,2.5" fill="#C79F4B" stroke="none" />
             </g>
           </svg>
           <div className="relative flex items-center gap-4">
             <span className="hidden sm:flex flex-shrink-0 w-12 h-12 rounded-xl bg-gold-light ring-1 ring-gold/50 items-center justify-center text-2xl shadow-[0_4px_14px_rgba(0,59,109,0.10)]" aria-hidden="true">
               🏆
             </span>
+            {TEMPORADA_NAVIDAD && <RegaloNavidad className="hidden sm:block w-7 h-7 flex-shrink-0 -ml-1" />}
             <div className="min-w-0 pr-24 sm:pr-32">
               <p className="inline-flex items-center gap-2 text-[12px] font-medium text-gold-text mb-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-gold" aria-hidden="true" />
@@ -811,7 +817,7 @@ export default function Home() {
         )}
 
         <div className="mb-8">
-          <h2 className="text-xl font-bold text-heading tracking-tight capitalize">{mesNombre}</h2>
+          <h2 className="text-xl font-bold text-heading tracking-tight capitalize">{TEMPORADA_NAVIDAD && <BolaNavidad className="inline-block w-4 h-4 mr-2 align-[-2px]" />}{mesNombre}</h2>
           {meta ? (
             <p className="text-sm text-accent-muted mt-1">Meta total: {formatCurrency(meta.montoTotal)} · {asesores.length} asesores</p>
           ) : (
@@ -865,6 +871,7 @@ export default function Home() {
                         <span className={`h-2 w-2 rounded-full ${showDailySection ? 'bg-emerald-400' : 'bg-gray-300'}`} aria-hidden="true" />
                       )}
                       {t.label}
+                      {TEMPORADA_NAVIDAD && activo && <Estrella className="w-3.5 h-3.5" />}
                       {t.cuenta !== null && (
                         <span className={`text-[11px] tabular-nums px-1.5 rounded-md ${activo ? 'bg-gold-light text-gold-text' : 'bg-gray-200 text-gray-500'}`}>
                           {t.cuenta}
@@ -936,6 +943,7 @@ export default function Home() {
                         className={`theme-card relative w-full text-left border rounded-xl p-5 transition-all duration-200 shadow-[0_1px_3px_rgba(0,0,0,0.05)] hover:shadow-[0_6px_20px_rgba(0,0,0,0.09)] hover:-translate-y-0.5 active:scale-[0.99] animate-slide-up ${isTop3 ? RANK_COLORS[index] : 'border-gray-200 bg-surface'} ${index === 0 ? 'animate-top-glow' : ''}`}
                         style={{ animationDelay: `${index * 60}ms` }}
                       >
+                        {TEMPORADA_NAVIDAD && <MuniecoAsomado mensaje={mensajeNavidad({ nombre: asesor.nombre, posicion: index + 1, pct: pctCombined })} />}
                         {index === 0 && <Top1Badge />}
                         {/* Header */}
                         <div className="flex items-center gap-3 mb-4">
@@ -1151,6 +1159,7 @@ export default function Home() {
                       } ${index === 0 ? 'animate-top-glow' : ''}`}
                       style={{ animationDelay: `${index * 60}ms` }}
                     >
+                      {TEMPORADA_NAVIDAD && <MuniecoAsomado mensaje={mensajeNavidad({ nombre: asesor.nombre, posicion: index + 1, pct: metaMensual > 0 ? (totalVentas / metaMensual) * 100 : null })} />}
                       {index === 0 && <Top1Badge />}
                       <div className="flex items-center gap-3 mb-4">
                         <div className="flex-shrink-0 w-8 text-center">

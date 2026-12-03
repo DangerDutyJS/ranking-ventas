@@ -10,6 +10,9 @@ import { calcularMetas } from '@/lib/calcularMetas';
 import { totalReal, barColor, type ConfigRanking } from '@/lib/reglas';
 import { calcularScores, ordenarPorScore, posicionesPorScore, useConfigRanking, type TotalesAsesor } from '@/lib/ranking';
 import ChipsMotivacion from '@/components/ChipsMotivacion';
+import NavidadFondo from '@/components/NavidadFondo';
+import { Estrella, Guirnalda, RegaloNavidad, BolaNavidad } from '@/components/NavidadAdornos';
+import { TEMPORADA_NAVIDAD } from '@/lib/temporada';
 import {
   calcularRacha, calcularInsignias, mayorProgresoSemana, mejorMesAnterior, minimoRecord, hitoEquipoCruzado,
   minutosRestantes, formatoRestante, restarDias, diaSemana, type DocVentas,
@@ -55,7 +58,7 @@ interface Dinamica {
 const FRASES = [
   'Cada venta te acerca al siguiente nivel',
   'El cliente de hoy es el récord de mañana',
-  'Constancia diaria, resultados de mes',
+  'Que cada venta brille como una luz de Navidad ✨',
   'Una venta más marca la diferencia',
   'El ranking se gana venta a venta',
   'Hoy es un buen día para superar tu marca',
@@ -254,11 +257,13 @@ export default function TvPage() {
   };
 
   return (
-    <main className="theme-dark min-h-screen bg-dot-grid relative isolate flex flex-col">
+    <main className={`${TEMPORADA_NAVIDAD ? 'theme-light theme-navidad' : 'theme-dark'} min-h-screen bg-dot-grid relative isolate flex flex-col`}>
+      {TEMPORADA_NAVIDAD && <NavidadFondo />}
       <div className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#003B6D] via-[#003B6D] to-[#C79F4B]" />
+      {TEMPORADA_NAVIDAD && <Guirnalda />}
       <header className="flex items-center justify-between gap-4 px-6 lg:px-10 pt-6 pb-4">
         <div className="min-w-0">
-          <h1 className="text-2xl lg:text-4xl font-bold tracking-tight text-heading">Ranking de Ventas <span aria-hidden="true">🏆</span></h1>
+          <h1 className="text-2xl lg:text-4xl font-bold tracking-tight text-heading">Ranking de Ventas <span aria-hidden="true">🏆</span>{TEMPORADA_NAVIDAD && <Estrella className="inline-block w-6 h-6 ml-2 align-[-4px]" />}</h1>
           <p className="text-sm lg:text-lg text-accent-muted mt-0.5"><span className="capitalize">{mesNombre}</span> · {frase}</p>
         </div>
         <div className="flex items-center gap-2 flex-shrink-0">
@@ -274,7 +279,7 @@ export default function TvPage() {
 
       <div className="flex-1 grid gap-6 px-6 lg:px-10 pb-8 lg:grid-cols-3 min-h-0">
         {/* Panel rotativo */}
-        <section className="lg:col-span-2 rounded-2xl border border-gray-200 bg-surface p-5 lg:p-7 flex flex-col min-h-0" aria-live="off">
+        <section className="theme-card lg:col-span-2 rounded-2xl border border-gray-200 bg-surface p-5 lg:p-7 flex flex-col min-h-0" aria-live="off">
           <div key={actual} className="animate-fade-in flex-1 min-h-0">
             {actual === 'ranking' && (
               <>
@@ -379,7 +384,7 @@ export default function TvPage() {
         {/* Columna fija */}
         <aside className="space-y-6">
           {meta && meta.montoTotal > 0 && (
-            <section className="rounded-2xl border border-gray-200 bg-surface p-5 lg:p-6">
+            <section className="theme-card rounded-2xl border border-gray-200 bg-surface p-5 lg:p-6">
               <p className="text-sm font-medium text-gold-text mb-1">Meta del equipo</p>
               <p className="text-5xl lg:text-6xl font-bold tabular-nums text-heading">{Math.round(pctEquipo)}%</p>
               <div className="h-3 rounded-full bg-gray-100 overflow-hidden mt-3">
@@ -395,7 +400,7 @@ export default function TvPage() {
           )}
 
           {retos.length > 0 && (
-            <section className="rounded-2xl border border-gold/50 bg-surface p-5 lg:p-6">
+            <section className="theme-card rounded-2xl border border-gold/50 bg-surface p-5 lg:p-6">
               <p className="text-sm font-semibold text-gold-text mb-3"><span aria-hidden="true">⚡</span> Retos relámpago</p>
               <ul className="space-y-3">
                 {retos.map((d) => {
@@ -419,7 +424,7 @@ export default function TvPage() {
           )}
 
           {progreso && nombreCompleto(progreso.asesorId) && (
-            <section className="rounded-2xl border border-gold/50 bg-surface p-5 lg:p-6">
+            <section className="theme-card rounded-2xl border border-gold/50 bg-surface p-5 lg:p-6">
               <p className="text-sm font-medium text-gold-text mb-2"><span aria-hidden="true">🚀</span> Mayor progreso de la semana</p>
               <p className="text-xl lg:text-2xl font-semibold text-heading">{nombreCompleto(progreso.asesorId)}</p>
               <p className="text-sm lg:text-base text-gray-400 mt-0.5">+{Math.round(progreso.pct)}% frente a la semana anterior</p>

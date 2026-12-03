@@ -6,6 +6,7 @@ import {
 } from '@/lib/motivacion';
 import { calcularScoreRanking, compararRanking, type ConfigRanking } from '@/lib/reglas';
 import type { DatosPlaca, MensajePlaca } from '@/components/PlacaReconocimiento';
+import { TEMPORADA_NAVIDAD, FRASES_NAVIDAD } from '@/lib/temporada';
 
 export interface ContextoMotivacion {
   racha: Racha;
@@ -176,6 +177,7 @@ export function armarPlaca(monto: number, r: Resultado | null, m: Motivacion | n
   else if (m?.racha?.diaNuevo) titulo = '¡Arrancaste el día!';
 
   const mensajes: MensajePlaca[] = [];
+  if (TEMPORADA_NAVIDAD) mensajes.push({ icono: '🎄', texto: FRASES_NAVIDAD[semilla % FRASES_NAVIDAD.length] });
   if (r) mensajes.push({ icono: r.subio || r.posicion === 1 ? '🏆' : '🎯', texto: textoPosicion(r) });
   if (m?.racha) mensajes.push({ icono: '🔥', texto: mensajeRacha(m.racha.dias, m.racha.diaNuevo) });
   if (m?.record) mensajes.push({ icono: '📈', texto: m.record, tipo: 'logro' });
